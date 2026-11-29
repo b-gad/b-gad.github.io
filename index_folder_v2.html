@@ -697,6 +697,7 @@
   .lightbox-prev { left: 2rem; }
   .lightbox-next { right: 2rem; }
   .lightbox-nav:hover { background: var(--accent); color: var(--on-accent); }
+  .lightbox-nav[hidden] { display: none; }
   .lightbox-pdf-btn {
     position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
     font-family: var(--font-mono); font-size: 0.75rem; text-decoration: none;
@@ -750,7 +751,7 @@
 <div class="app">
 
   <aside class="rail">
-    <img class="rail-photo" src="benoit.jpg" alt="Benoît Gadret">
+    <img class="rail-photo" src="benoit.jpg" alt="Benoît Gadret" onclick="openLightbox('benoit.jpg', event)" style="cursor: pointer;">
     <div class="rail-id">
       <div class="rail-name">Benoît Gadret</div>
       <div class="rail-role">Second-year engineering student<br>Arts et Métiers (ENSAM)</div>
