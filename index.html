@@ -123,7 +123,18 @@
     opacity: 0.85;
   }
 
-  body.folder-open .rail-role { display: none; }
+  @media (min-width: 861px) {
+    .rail-id {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity var(--motion-fast) ease;
+    }
+    body.folder-open .rail-id {
+      opacity: 1;
+      max-height: 160px;
+    }
+  }
 
   .rail-links {
     display: flex;
@@ -236,7 +247,12 @@
   }
   .cover {
     position: relative;
-    padding: 3.6rem 3.4rem 3.2rem;
+    padding: 1.6rem 2.4rem;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     background: var(--accent);
     color: var(--cream);
     border: var(--border-w-thin) solid var(--ink);
@@ -268,23 +284,32 @@
   }
   .cover-tab::before { left: -8px; }
   .cover-tab::after { right: -8px; }
-  .cover-lede {
+  .cover-name {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.015em;
-    font-size: 1.5rem;
-    line-height: 1.55;
-    text-align: center;
-    margin-bottom: 1.4rem;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 0.9rem;
   }
-  .cover-sub {
-    font-size: 1.1rem;
-    line-height: 1.65;
-    text-align: center;
-    opacity: 0.88;
-    letter-spacing: -0.005em;
+  .cover-divider {
+    width: 56px;
+    height: 1px;
+    background: rgba(243, 241, 234, 0.25);
+    margin-bottom: 0.9rem;
   }
-  .cover-lede, .cover-sub {
+  .cover-lede {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    text-align: center;
+    color: var(--cream);
+    max-width: 42ch;
+    text-wrap: balance;
+  }
+  .cover-lede {
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -501,7 +526,7 @@
 
   /* ============ reduced motion ============ */
   @media (prefers-reduced-motion: reduce) {
-    .folder-panel, .sheet, .cover, .rail, .rail-photo { transition: none !important; }
+    .folder-panel, .sheet, .cover, .rail, .rail-photo, .rail-id { transition: none !important; }
   }
 
   /* ============ Section header (reused inside folders) ============ */
@@ -737,7 +762,8 @@
     .sheet { padding: 0 1rem; gap: 0.6rem; }
     .sheet-desc { margin-left: 0.8rem; }
     .cover-wrap { max-width: 100%; margin: calc(5 * var(--band-h)) auto 0; }
-    .cover { padding: 2.2rem 1.6rem 1.8rem; }
+    .cover { padding: 2.2rem 1.6rem 1.8rem; min-height: 0; }
+    .cover-name, .cover-divider { display: none; }
     .folder.open {
       position: fixed; top: var(--mobile-rail-h); left: 0; right: 0; bottom: 0; z-index: 90;
     }
@@ -1183,8 +1209,9 @@
       <div class="cover-wrap">
         <div class="cover-tab"></div>
         <section class="cover">
-          <p class="cover-lede" oncopy="return false" oncontextmenu="return false">Born and raised in Bordeaux, now based in Paris and studying at Arts et Métiers in Lille (ENSAM). Welcome to my portfolio — the best way to get to know me.</p>
-          <p class="cover-sub" oncopy="return false" oncontextmenu="return false">I grew up surrounded by engineers, oval balls, and sheet music. A twin by birth, a photographer by passion, a rugby player by nature. Engineering is just the way I found to tie it all together.</p>
+          <p class="cover-name">Benoît Gadret</p>
+          <div class="cover-divider"></div>
+          <p class="cover-lede" oncopy="return false" oncontextmenu="return false">Born and raised in Bordeaux, now based in Paris and studying at Arts et Métiers (ENSAM). Welcome to my portfolio — the best way to get to know me.</p>
         </section>
       </div>
     </div>
